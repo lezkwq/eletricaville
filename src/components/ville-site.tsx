@@ -1,21 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import {
-  ArrowUpRight,
-  Building2,
-  Check,
-  ChevronDown,
-  Clock3,
-  House,
-  MapPin,
-  Menu,
-  ShieldCheck,
-  Wrench,
-  X,
-  Zap,
-  CircleCheck,
-  Handshake,
-  Quote,
-} from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { siWhatsapp } from "simple-icons";
 import { Button } from "@/components/ui/button";
 import { WHATSAPP_URL, buildQuoteUrl, validateQuote, serviceNames } from "@/lib/whatsapp";
@@ -55,39 +39,27 @@ const navigation = [
 const services = [
   {
     title: "Instalações elétricas",
-    image: "instalacao-eletrica",
     text: "Instalação e adequação elétrica para diferentes necessidades.",
-    category: "ELÉTRICA",
   },
   {
     title: "Manutenção elétrica",
-    image: "manutencao-eletrica",
     text: "Identificação e correção de problemas nas instalações elétricas.",
-    category: "ELÉTRICA",
   },
   {
     title: "Elétrica residencial e comercial",
-    image: "eletrica-comercial",
     text: "Cuidado com a elétrica da sua casa, comércio ou ambiente de trabalho.",
-    category: "ELÉTRICA",
   },
   {
-    title: "Ar condicionado",
-    image: "ar-condicionado",
+    title: "Instalação de ar condicionado",
     text: "Instalação de equipamentos split e inverter para o seu conforto.",
-    category: "COMPLEMENTAR",
   },
   {
-    title: "Portões eletrônicos",
-    image: "portao-eletronico",
+    title: "Motores para portões eletrônicos",
     text: "Instalação de motores e equipamentos para automatização de portões.",
-    category: "COMPLEMENTAR",
   },
   {
-    title: "Instalações complementares",
-    image: "instalacoes-complementares",
-    text: "Aquecedores a gás, coifas, chuveiros, torneiras elétricas e hidráulica complementar.",
-    category: "COMPLEMENTAR",
+    title: "Aquecedores, coifas e instalações complementares",
+    text: "Aquecedores a gás, coifas e outras instalações para sua casa ou empresa.",
   },
 ];
 const questions = [
@@ -131,9 +103,6 @@ function QuoteForm() {
   return (
     <form className="quote-form" onSubmit={submit}>
       <div className="form-heading">
-        <span className="form-icon">
-          <Zap size={20} />
-        </span>
         <span>VAMOS CONVERSAR</span>
       </div>
       <h2>Solicite um orçamento</h2>
@@ -171,7 +140,6 @@ function QuoteForm() {
               <option key={name}>{name}</option>
             ))}
           </select>
-          <ChevronDown size={16} />
         </span>
       </label>
       <label htmlFor="quote-message">
@@ -193,11 +161,7 @@ function QuoteForm() {
       <Button type="submit" variant="brand" className="form-submit">
         <WhatsAppIcon />
         Enviar solicitação
-        <ArrowUpRight size={17} />
       </Button>
-      <span className="form-note">
-        <ShieldCheck size={13} /> Atendimento direto pelo WhatsApp
-      </span>
     </form>
   );
 }
@@ -230,12 +194,7 @@ export function VilleSite() {
       <header className={`site-header ${scrolled || menuOpen ? "is-scrolled" : ""}`}>
         <div className="container header-inner">
           <a href="#inicio" aria-label="Elétrica Ville — início" className="logo">
-            <img
-              src={`/images/logo-${scrolled || menuOpen ? "escuro" : "claro"}.png`}
-              alt="Elétrica Ville — Instalações e manutenção"
-              width={700}
-              height={160}
-            />
+            Elétrica Ville
           </a>
           <nav className="desktop-nav" aria-label="Menu principal">
             {navigation.map(([id, title]) => (
@@ -264,7 +223,6 @@ export function VilleSite() {
             {navigation.map(([id, title]) => (
               <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>
                 {title}
-                <ArrowUpRight size={18} />
               </a>
             ))}
             <ContactButton />
@@ -305,58 +263,33 @@ export function VilleSite() {
                 <Button asChild variant="glass">
                   <a href="#servicos">
                     Conhecer serviços
-                    <ArrowUpRight />
                   </a>
                 </Button>
               </div>
               <div className="hero-trust">
-                <span>
-                  <CircleCheck /> Atendimento direto
-                </span>
-                <span>
-                  <MapPin /> Joinville e região*
-                </span>
+                <span>Atendimento direto</span>
+                <span>Joinville e região</span>
               </div>
-              <span className="region-note">*Consulte a disponibilidade para a sua região.</span>
             </div>
             <QuoteForm />
-          </div>
-          <div className="hero-bottom">
-            <div className="container">
-              <span>SEGURANÇA EM CADA CONEXÃO.</span>
-              <span>RESIDENCIAL · COMERCIAL · INDUSTRIAL</span>
-            </div>
           </div>
         </section>
         <section className="quick-section container" aria-label="Áreas de atuação">
           <div className="quick-grid">
             {[
+              { title: "Elétrica residencial", text: "Mais segurança para a sua casa." },
               {
-                icon: House,
-                title: "Elétrica residencial",
-                text: "Mais segurança para a sua casa.",
-              },
-              {
-                icon: Building2,
                 title: "Elétrica comercial",
                 text: "Sua empresa em pleno funcionamento.",
               },
               {
-                icon: Wrench,
                 title: "Instalações e manutenção",
                 text: "Cuidado do início ao acabamento.",
               },
-            ].map((item, i) => (
+            ].map((item) => (
               <a href="#servicos" className="quick-card" key={item.title}>
-                <div className="quick-top">
-                  <item.icon />
-                  <span>0{i + 1}</span>
-                </div>
                 <h3>{item.title}</h3>
-                <div className="quick-bottom">
-                  <p>{item.text}</p>
-                  <ArrowUpRight />
-                </div>
+                <p>{item.text}</p>
               </a>
             ))}
           </div>
@@ -381,7 +314,6 @@ export function VilleSite() {
                 height={412}
               />
               <div className="image-label">
-                <ShieldCheck />
                 <span>
                   ATENÇÃO AOS DETALHES.
                   <br />
@@ -402,68 +334,50 @@ export function VilleSite() {
                 serviço adequado ao que realmente precisa ser feito.
               </p>
               <div className="about-checks">
-                <span>
-                  <Check /> Instalações residenciais, comerciais e industriais
-                </span>
-                <span>
-                  <Check /> Cuidado com a execução e o acabamento
-                </span>
-                <span>
-                  <Check /> Contato direto, do orçamento ao serviço
-                </span>
+                <span>Instalações residenciais, comerciais e industriais</span>
+                <span>Cuidado com a execução e o acabamento</span>
+                <span>Contato direto, do orçamento ao serviço</span>
               </div>
               <ContactButton />
             </div>
           </div>
         </section>
         <section id="servicos" className="services-section section-space">
+          <img
+            className="services-photo"
+            src="/images/servicos-eletricos.png"
+            alt=""
+            aria-hidden="true"
+          />
+          <div className="services-overlay" />
           <div className="container">
             <div className="section-heading reveal">
               <div>
-                <span className="eyebrow">O QUE FAZEMOS</span>
-                <h2>
-                  Soluções para sua
-                  <br />
-                  casa ou empresa.
-                </h2>
+                <span className="eyebrow">SERVIÇOS ELÉTRICOS</span>
+                <h2>Serviços de instalação e manutenção elétrica.</h2>
               </div>
               <p>
-                Da instalação elétrica à instalação de equipamentos, encontre o serviço que você
-                precisa.
+                Soluções para diferentes necessidades residenciais e comerciais, com atenção à
+                execução e aos detalhes.
               </p>
             </div>
             <div className="services-grid">
               {services.map((service) => (
                 <a
-                  href={WHATSAPP_URL}
+                  href={`${WHATSAPP_URL}?text=${encodeURIComponent(`Olá, Elétrica Ville! Gostaria de conversar sobre ${service.title.toLowerCase()}.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="service-card reveal"
                   key={service.title}
                 >
-                  <div className="service-image">
-                    <img
-                      src={`/images/${service.image}.jpg`}
-                      alt={service.title}
-                      loading="lazy"
-                      width={412}
-                      height={412}
-                    />
-                    <span>{service.category}</span>
-                  </div>
                   <div className="service-body">
                     <h3>{service.title}</h3>
                     <p>{service.text}</p>
-                    <span className="service-link">
-                      <WhatsAppIcon />
-                      Solicitar orçamento
-                      <ArrowUpRight />
-                    </span>
+                    <span className="service-link">Conversar sobre este serviço</span>
                   </div>
                 </a>
               ))}
             </div>
-            <p className="photo-disclaimer">Imagens ilustrativas dos serviços.</p>
           </div>
         </section>
         <section className="feature-panels" aria-label="Soluções elétricas">
@@ -483,8 +397,8 @@ export function VilleSite() {
               image: "instalacao-eletrica",
               text: "Da nova instalação à correção de problemas, atenção em cada detalhe.",
             },
-          ].map((panel, i) => (
-            <article className={`feature-panel panel-${i}`} key={panel.title}>
+          ].map((panel) => (
+            <article className="feature-panel" key={panel.title}>
               <img
                 src={`/images/${panel.image}.jpg`}
                 alt={panel.title}
@@ -494,12 +408,10 @@ export function VilleSite() {
               />
               <div className="panel-overlay" />
               <div className="panel-content">
-                <span className="panel-number">0{i + 1} /</span>
                 <h3>{panel.title}</h3>
                 <p>{panel.text}</p>
                 <ContactButton variant="glass">
                   Vamos conversar
-                  <ArrowUpRight />
                 </ContactButton>
               </div>
             </article>
@@ -518,28 +430,23 @@ export function VilleSite() {
             <div className="difference-grid">
               {[
                 {
-                  icon: Clock3,
                   title: "Pontualidade",
                   text: "Compromisso com o atendimento e respeito ao seu tempo.",
                 },
                 {
-                  icon: ShieldCheck,
                   title: "Qualidade na execução",
                   text: "Atenção aos detalhes e cuidado na realização de cada serviço.",
                 },
                 {
-                  icon: Handshake,
                   title: "Atendimento direto",
                   text: "Contato para entender sua necessidade e orientar a solicitação.",
                 },
                 {
-                  icon: CircleCheck,
                   title: "Preço justo",
                   text: "Uma proposta adequada ao serviço que você precisa.",
                 },
               ].map((item) => (
                 <div className="difference-item reveal" key={item.title}>
-                  <item.icon />
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
                 </div>
@@ -567,7 +474,6 @@ export function VilleSite() {
                 "Ótimo profissional ótimo atendimento melhor que encontrei sem dúvidas.",
               ].map((text) => (
                 <figure className="review-card reveal" key={text}>
-                  <Quote />
                   <blockquote>“{text}”</blockquote>
                   <figcaption>
                     <span className="review-line" />
@@ -632,7 +538,6 @@ export function VilleSite() {
                     onClick={() => setOpenFaq(openFaq === i ? null : i)}
                   >
                     {question}
-                    <ChevronDown />
                   </Button>
                   <div className="faq-answer" id={`faq-answer-${i}`} hidden={openFaq !== i}>
                     <p>{answer}</p>
@@ -656,13 +561,12 @@ export function VilleSite() {
             <div className="contact-right">
               <ContactButton variant="hero">
                 Falar pelo WhatsApp
-                <ArrowUpRight />
               </ContactButton>
               <a className="contact-number" href="tel:+5547999329371">
                 (47) 99932 9371
               </a>
               <span>
-                <MapPin size={16} /> Joinville, Santa Catarina
+                Joinville, Santa Catarina
               </span>
             </div>
           </div>
@@ -672,7 +576,7 @@ export function VilleSite() {
         <div className="container footer-grid">
           <div className="footer-brand">
             <a href="#inicio" className="logo">
-              <img src="/images/logo-claro.png" alt="Elétrica Ville" width={700} height={160} />
+              Elétrica Ville
             </a>
             <p>
               Instalações e manutenção elétrica.
@@ -680,7 +584,7 @@ export function VilleSite() {
               Segurança e cuidado em cada conexão.
             </p>
             <span>
-              <MapPin size={15} /> Joinville, Santa Catarina
+              Joinville, Santa Catarina
             </span>
           </div>
           <div>
@@ -712,7 +616,6 @@ export function VilleSite() {
             </a>
             <a href="tel:+5547999329371">
               Ligar para a Elétrica Ville
-              <ArrowUpRight size={14} />
             </a>
             <p>
               Solicite seu orçamento
