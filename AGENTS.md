@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application rules
+- Keep the requested long-form website on the index route with in-page section navigation, because the supplied brief specifies a continuous reference layout.
+- Keep WhatsApp request validation and URL construction in a browser-safe module with tests, because contact submissions open WhatsApp without storing personal data.
+- Keep visual tokens and reusable website styles in src/styles.css, because all sections share one editorial design system.
